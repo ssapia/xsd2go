@@ -92,22 +92,27 @@ func (sch *Schema) compile() {
 		ct.compile(sch, nil)
 	}
 
-	nonStaticType := filterNonStaticTypes(sch.SimpleTypes)
-	for idx := range nonStaticType {
+	for idx := range sch.SimpleTypes {
 		st := &sch.SimpleTypes[idx]
 		st.compile(sch, nil)
 	}
-	sch.SimpleTypes = nonStaticType
+	sch.SimpleTypes = filterNonStaticTypes(sch.SimpleTypes)
 }
 
 func filterNonStaticTypes(types []SimpleType) []SimpleType {
 	var nonStaticTypes []SimpleType
 	for _, st := range types {
-		if st.Restriction == nil || !IsStaticType(st.Restriction.Base.Name()) {
+		if !isStaticAlias(st) {
 			nonStaticTypes = append(nonStaticTypes, st)
 		}
 	}
 	return nonStaticTypes
+}
+
+// isStaticAlias reports whether the simple type only renames a static type, so its fields can use
+// the static type directly. A type with enumerations keeps its own name and constants.
+func isStaticAlias(st SimpleType) bool {
+	return st.Restriction != nil && IsStaticType(st.Restriction.Base.Name()) && len(st.Restriction.EnumsDirect) == 0
 }
 
 func (sch *Schema) findReferencedAttribute(ref reference) *Attribute {
@@ -278,10 +283,8 @@ func (sch *Schema) GetType(name string) Type {
 	}
 	for idx, typ := range sch.SimpleTypes {
 		if typ.Name == name {
-
-			simpleType := sch.SimpleTypes[idx]
-			if simpleType.Restriction != nil && IsStaticType(simpleType.Restriction.Base.Name()) {
-				return StaticType(simpleType.Restriction.Base.Name())
+			if isStaticAlias(typ) {
+				return StaticType(typ.Restriction.Base.Name())
 			}
 
 			return &sch.SimpleTypes[idx]

@@ -40,9 +40,9 @@ type CanonicalizationMethod struct {
 
 // Element
 type SignatureMethod struct {
-	XMLName          xml.Name              `xml:"SignatureMethod"`
-	Algorithm        string                `xml:"Algorithm,attr"`
-	HmacoutputLength *HmacoutputLengthType `xml:"HMACOutputLength,omitempty"`
+	XMLName          xml.Name `xml:"SignatureMethod"`
+	Algorithm        string   `xml:"Algorithm,attr"`
+	HmacoutputLength *int64   `xml:"HMACOutputLength,omitempty"`
 }
 
 // Element
@@ -53,7 +53,7 @@ type Reference struct {
 	Type         string           `xml:"Type,attr,omitempty"`
 	Transforms   *TransformsType  `xml:"Transforms,omitempty"`
 	DigestMethod DigestMethodType `xml:"DigestMethod"`
-	DigestValue  DigestValueType  `xml:"DigestValue"`
+	DigestValue  string           `xml:"DigestValue"`
 }
 
 // Element
@@ -175,17 +175,17 @@ type SignatureProperty struct {
 
 // Element
 type DsakeyValue struct {
-	XMLName xml.Name      `xml:"DSAKeyValue"`
-	G       *CryptoBinary `xml:"G,omitempty"`
-	Y       CryptoBinary  `xml:"Y"`
-	J       *CryptoBinary `xml:"J,omitempty"`
+	XMLName xml.Name `xml:"DSAKeyValue"`
+	G       string   `xml:"G,omitempty"`
+	Y       string   `xml:"Y"`
+	J       string   `xml:"J,omitempty"`
 }
 
 // Element
 type RsakeyValue struct {
-	XMLName  xml.Name     `xml:"RSAKeyValue"`
-	Modulus  CryptoBinary `xml:"Modulus"`
-	Exponent CryptoBinary `xml:"Exponent"`
+	XMLName  xml.Name `xml:"RSAKeyValue"`
+	Modulus  string   `xml:"Modulus"`
+	Exponent string   `xml:"Exponent"`
 }
 
 // XSD ComplexType declarations
@@ -221,9 +221,9 @@ type CanonicalizationMethodType struct {
 
 type SignatureMethodType struct {
 	XMLName          xml.Name
-	Algorithm        string                `xml:"Algorithm,attr"`
-	HmacoutputLength *HmacoutputLengthType `xml:"HMACOutputLength,omitempty"`
-	InnerXml         string                `xml:",innerxml"`
+	Algorithm        string `xml:"Algorithm,attr"`
+	HmacoutputLength *int64 `xml:"HMACOutputLength,omitempty"`
+	InnerXml         string `xml:",innerxml"`
 }
 
 type ReferenceType struct {
@@ -233,7 +233,7 @@ type ReferenceType struct {
 	Type         string           `xml:"Type,attr,omitempty"`
 	Transforms   *TransformsType  `xml:"Transforms,omitempty"`
 	DigestMethod DigestMethodType `xml:"DigestMethod"`
-	DigestValue  DigestValueType  `xml:"DigestValue"`
+	DigestValue  string           `xml:"DigestValue"`
 }
 
 type TransformsType struct {
@@ -336,21 +336,15 @@ type SignaturePropertyType struct {
 
 type DsakeyValueType struct {
 	XMLName xml.Name
-	G       *CryptoBinary `xml:"G,omitempty"`
-	Y       CryptoBinary  `xml:"Y"`
-	J       *CryptoBinary `xml:"J,omitempty"`
+	G       string `xml:"G,omitempty"`
+	Y       string `xml:"Y"`
+	J       string `xml:"J,omitempty"`
 }
 
 type RsakeyValueType struct {
 	XMLName  xml.Name
-	Modulus  CryptoBinary `xml:"Modulus"`
-	Exponent CryptoBinary `xml:"Exponent"`
+	Modulus  string `xml:"Modulus"`
+	Exponent string `xml:"Exponent"`
 }
 
 // XSD SimpleType declarations
-
-type CryptoBinary string
-
-type DigestValueType string
-
-type HmacoutputLengthType int64

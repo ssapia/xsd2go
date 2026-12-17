@@ -19,12 +19,29 @@ func TestSanity(t *testing.T) {
 	assert.NotEmpty(t, xsdFiles)
 
 	for _, xsdPath := range xsdFiles {
-		actual := assertConvertsFine(t, xsdPath)
-
 		expected, err := os.ReadFile(xsdPath + ".out")
+		if os.IsNotExist(err) {
+			assertGeneratesNothing(t, xsdPath)
+			continue
+		}
 		require.NoError(t, err)
+
+		actual := assertConvertsFine(t, xsdPath)
 		assert.Equal(t, strings.ReplaceAll(string(expected), "\r\n", "\n"), string(actual))
 	}
+}
+
+// assertGeneratesNothing covers a schema whose simple types all alias static types: they become Go
+// types, nothing is left to declare and no file is generated.
+func assertGeneratesNothing(t *testing.T, xsdPath string) {
+	t.Helper()
+
+	outputDir := t.TempDir()
+	require.NoError(t, xsd2go.Convert(xsdPath, "user.com/private", outputDir, nil))
+
+	golangFiles, err := filepath.Glob(outputDir + "/*/models.go")
+	require.NoError(t, err)
+	assert.Empty(t, golangFiles)
 }
 
 func assertConvertsFine(t *testing.T, xsdPath string) []byte {
