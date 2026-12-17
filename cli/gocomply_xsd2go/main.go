@@ -5,7 +5,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/gocomply/xsd2go/pkg/xsd2go"
+	"github.com/ssapia/xsd2go/pkg/xsd2go"
 	"github.com/urfave/cli"
 )
 
