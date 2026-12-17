@@ -9,7 +9,7 @@ import (
 	"path/filepath"
 	"text/template"
 
-	"github.com/gocomply/xsd2go/pkg/xsd"
+	"github.com/ssapia/xsd2go/pkg/xsd"
 	"github.com/markbates/pkger"
 )
 
